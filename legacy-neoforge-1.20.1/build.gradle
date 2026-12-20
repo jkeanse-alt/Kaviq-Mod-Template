@@ -1,0 +1,52 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev.legacyforge' version '2.0.151'
+}
+
+apply from: '../common/shared.gradle'
+
+base {
+    archivesName = 'kaviqtemplate-1.20.1-neoforge'
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(17)
+    }
+}
+
+legacyForge {
+    enable {
+        neoForgeVersion = project.neo_version
+    }
+
+    runs {
+        client {
+            client()
+        }
+
+        server {
+            server()
+            programArgument '--nogui'
+        }
+    }
+
+    mods {
+        kaviqtemplate {
+            sourceSet(sourceSets.main)
+        }
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = 17
+    options.encoding = 'UTF-8'
+}
+
+processResources {
+    inputs.property 'version', project.version.toString()
+
+    filesMatching('META-INF/mods.toml') {
+        expand version: project.version.toString()
+    }
+}

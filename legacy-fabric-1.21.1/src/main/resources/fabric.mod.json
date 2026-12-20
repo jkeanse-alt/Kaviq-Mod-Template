@@ -1,0 +1,26 @@
+{
+    "schemaVersion": 1,
+    "id": "kaviqtemplate",
+    "version": "${version}",
+    "name": "Kaviq Mod Template",
+    "description": "Reusable Minecraft mod foundation by Kaviq Studio.",
+    "authors": ["Kaviq Studio"],
+    "contact": {
+        "homepage": "https://github.com/jkeanse-alt/Kaviq-Mod-Template",
+        "sources": "https://github.com/jkeanse-alt/Kaviq-Mod-Template"
+    },
+    "license": "CC0-1.0",
+    "icon": "assets/kaviqtemplate/icon.png",
+    "environment": "*",
+    "entrypoints": {
+        "main": [
+            "studio.kaviq.kaviqtemplate.KaviqTemplate"
+        ]
+    },
+    "depends": {
+        "fabricloader": ">=0.20.1",
+        "minecraft": "${minecraft_version}",
+        "java": ">=${java_version}",
+        "fabric-api": "*"
+    }
+}

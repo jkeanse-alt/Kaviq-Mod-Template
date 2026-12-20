@@ -1,0 +1,36 @@
+name: Build and verify
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        loader: [fabric, forge, neoforge]
+        minecraft: ['1.20.1', '1.21.1', '26.1', '26.2', '26.3', '26.4', '26.4.1']
+    steps:
+      - uses: actions/checkout@v6
+      - uses: gradle/actions/wrapper-validation@v6
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: |
+            17
+            21
+            25
+      - name: Build and verify
+        shell: powershell
+        run: |
+          .\Build-All.ps1 -Loader '${{ matrix.loader }}' -Minecraft '${{ matrix.minecraft }}'
+          .\Test-All.ps1 -Loader '${{ matrix.loader }}' -Minecraft '${{ matrix.minecraft }}'
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ${{ matrix.loader }}-${{ matrix.minecraft }}
+          path: dist/*.jar
+          if-no-files-found: error

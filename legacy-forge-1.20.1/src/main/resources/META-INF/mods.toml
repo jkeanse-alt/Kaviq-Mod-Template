@@ -1,0 +1,25 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="CC0-1.0"
+
+[[mods]]
+modId="kaviqtemplate"
+version="${mod_version}"
+displayName="Kaviq Mod Template"
+authors="Kaviq Studio"
+description="A vanilla-friendly pet progression and companion system."
+displayURL="https://github.com/jkeanse-alt/Kaviq-Mod-Template"
+
+[[dependencies.kaviqtemplate]]
+modId="forge"
+mandatory=true
+versionRange="[47,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.kaviqtemplate]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.20.1]"
+ordering="NONE"
+side="BOTH"

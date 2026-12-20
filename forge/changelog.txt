@@ -1,0 +1,20 @@
+26.4.1 Changelog
+68.0
+====
+ - 68.0.1 Add note about loading errors to crash report
+ - 68.0.0 26.4.1 Update
+
+67.0
+====
+ - 67.0.7 Add Sanity checks to ClientDebugInfo
+ - 67.0.6 Remove things marked deprecated for removal, and fix our validation not checking sub-projects
+          Removed ModLoadingContext.get(), which has been passed to your mod constructor for a while
+          MinecraftForge.registerConfigScreen has moved to ConfigScreenFactory.register, and now takes a ModLoadingContext argument
+          Anyone who creates a ModLoadingContext needs to pass the ModContainer to it in the constructor now.
+ - 67.0.5 Fix connecting to vanilla servers
+ - 67.0.4 Fix incorrect variable name in Gui.setScreen, which caused Screen.removed() and ScreenEvent.Closing to never fire. Fixes #10934
+ - 67.0.3 Pass level context to `collectParts` and `particleMaterial` instead of `ModelData` (#10922)
+ - 67.0.2 Fix particles not spawning and fireworks crashing the client (#10933)
+ - 67.0.1 Fix Registry events for new Client registries.
+ - 67.0.0 26.4 Update
+

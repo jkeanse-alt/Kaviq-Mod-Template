@@ -1,0 +1,17 @@
+plugins {
+    id 'dev.kikugie.stonecutter'
+    id 'net.fabricmc.fabric-loom' version "${loom_version}" apply false
+}
+
+stonecutter.active '26.4.1-fabric' /* [SC] DO NOT EDIT */
+
+allprojects {
+    group = rootProject.property('group')
+    version = rootProject.property('version')
+}
+
+tasks.register('buildAll') {
+    group = 'build'
+    description = 'Build all configured Fabric targets.'
+    dependsOn(stonecutter.tasks.named('build'))
+}

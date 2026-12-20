@@ -1,0 +1,30 @@
+def commonRoot = rootProject.file('common')
+
+if (!commonRoot.exists()) {
+    commonRoot = rootProject.file('../common')
+}
+
+if (!commonRoot.exists()) {
+    throw new GradleException("Kaviq Mod Template common directory not found")
+}
+
+def sharedProperties = new Properties()
+
+new File(commonRoot.parentFile, "gradle.properties").withInputStream {
+    sharedProperties.load(it)
+}
+
+project.version = sharedProperties.getProperty("version")
+project.group = sharedProperties.getProperty("group")
+
+sourceSets.main.java.srcDir(
+    new File(commonRoot, "src/main/java")
+)
+
+sourceSets.main.resources.srcDir(
+    new File(commonRoot, "src/main/resources")
+)
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = "UTF-8"
+}
